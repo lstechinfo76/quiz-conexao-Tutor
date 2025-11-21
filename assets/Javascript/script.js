@@ -121,7 +121,7 @@ const quizData = [
         answer: 3,
         explanation: "O código divide 10 por 5. A operação '/' representa divisão. O resultado é 2."
     },
-{
+    {
         question: "11. Assinale a alternativa que melhor representa a capacidade dos computadores.",
         options: [
             "Computadores são capazes de discernir e compreender, por exemplo, usando inteligência artificial. Os computadores são capazes de executar bilhões de instruções por segundo.",
@@ -133,7 +133,6 @@ const quizData = [
         answer: 3,
         explanation: "Computadores são máquinas de processamento rápido (bilhões de instruções), mas não possuem consciência ou compreensão semântica real. O sentido lógico vem do ser humano que programou."
     },
-    
     {
         question: "12. Qual é a principal função de uma CPU?",
         options: [
@@ -261,6 +260,7 @@ const reviewContainer = document.getElementById("review-container");
 const toggleReviewBtn = document.getElementById("toggle-review-btn");
 
 
+
 function toggleMenu() {
     document.querySelector(".nav-links").classList.toggle("active");
 }
@@ -330,23 +330,47 @@ function showResults() {
     scoreSpan.innerText = score;
     totalSpan.innerText = quizData.length;
     progressFill.style.width = "100%";
+    
     generateReview();
 }
 
 function generateReview() {
     reviewContainer.innerHTML = ""; 
+    
     quizData.forEach((data, index) => {
         const userAnswer = userAnswers[index];
+        
+        if (!userAnswer) return;
+
         const isCorrect = userAnswer.selected === data.answer;
+        
+        const userSelectedText = data.options[userAnswer.selected];
+        const correctText = data.options[data.answer];
         
         const itemDiv = document.createElement("div");
         itemDiv.classList.add("review-item");
+        
         const statusText = isCorrect ? "✅ Você Acertou!" : "❌ Você Errou";
         const statusClass = isCorrect ? "status-correct" : "status-wrong";
+
+        let feedbackHtml = `
+            <p style="margin: 8px 0;">
+                <strong>Sua resposta:</strong> <span style="color: ${isCorrect ? 'green' : 'red'}">${userSelectedText}</span>
+            </p>
+        `;
+
+        if (!isCorrect) {
+            feedbackHtml += `
+                <p style="margin: 8px 0; color: green;">
+                    <strong>Resposta correta:</strong> ${correctText}
+                </p>
+            `;
+        }
 
         itemDiv.innerHTML = `
             <span class="review-question">${data.question}</span>
             <span class="review-status ${statusClass}">${statusText}</span>
+            ${feedbackHtml}
             <p class="review-explanation"><strong>Explicação:</strong> ${data.explanation}</p>
         `;
         
@@ -355,7 +379,7 @@ function generateReview() {
 }
 
 function toggleReview() {
-    if (reviewContainer.style.display === "none") {
+    if (reviewContainer.style.display === "none" || reviewContainer.style.display === "") {
         reviewContainer.style.display = "block";
         toggleReviewBtn.innerText = "Ocultar Gabarito";
     } else {
@@ -368,9 +392,11 @@ function restartQuiz() {
     currentQuestionIndex = 0;
     score = 0;
     userAnswers = []; 
+    
     reviewContainer.style.display = "none";
     resultBox.style.display = "none";
     questionBox.style.display = "block";
+    
     loadQuestion();
 }
 
