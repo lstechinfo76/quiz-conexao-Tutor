@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Pensamento Computacional - Conexão Tutor</title>
+    
+    <link rel="icon" href="assets/img/logo-conexao-tutor.png" type="image/png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <span>CONEXÃO TUTOR | AV</span>
+            </div>
+
+            <div class="hamburger" onclick="toggleMenu()">☰</div>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="pages/sobre.html">Sobre</a></li>
+                <li><a href="pages/contato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="quiz-container">
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progress"></div>
+            </div>
+
+            <div id="question-box">
+                <h2 id="question-text">Carregando pergunta...</h2>
+                
+                <div class="question-image-container">
+                    <img id="question-img" src="" alt="Imagem da questão" style="display: none;">
+                </div>
+
+                <div class="options-container" id="options-box">
+                    </div>
+                
+                <div class="controls">
+                    <button class="next-btn" id="next-btn" onclick="nextQuestion()">Próxima Pergunta</button>
+                </div>
+            </div>
+
+            <div id="result-box" class="result-container">
+                <h2>Quiz Finalizado!</h2>
+                <p class="result-text">Sua pontuação final foi:</p>
+                
+                <div class="score-display">
+                    <span id="score" class="score-number">0</span> / <span id="total" class="total-number">20</span>
+                </div>
+
+                <button id="toggle-review-btn" class="next-btn" style="display:inline-block; margin-bottom: 20px; background-color: #2196f3;" onclick="toggleReview()">Ver Gabarito Comentado</button>
+
+                <div id="review-container" class="review-box" style="display: none;"></div>
+
+                <button class="restart-btn" onclick="restartQuiz()">Reiniciar Quiz</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Conexão Tutor - Todos os direitos reservados.</p>
+        <p>Avaliação de Pensamento Computacional.</p>
+    </footer>
+
+    <script src="assets/Javascript/script.js"></script>
+</body>
+</html>
