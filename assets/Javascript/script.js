@@ -121,18 +121,19 @@ const quizData = [
         answer: 3,
         explanation: "O código divide 10 por 5. A operação '/' representa divisão. O resultado é 2."
     },
-    {
+{
         question: "11. Assinale a alternativa que melhor representa a capacidade dos computadores.",
         options: [
-            "Computadores discernem e compreendem como humanos.",
-            "Os computadores são capazes de executar bilhões de instruções por segundo.",
-            "Computadores possuem discernimento intrínseco.",
-            "Toda capacidade de compreensão é ausente; eles apenas executam instruções gerando resultados lógicos para humanos.",
-            "Computadores usam IA para ter sentimentos."
+            "Computadores são capazes de discernir e compreender, por exemplo, usando inteligência artificial. Os computadores são capazes de executar bilhões de instruções por segundo.",
+            "Os computadores são capazes de executar bilhões de instruções por segundo. Computadores são capazes de discernir e compreender, por exemplo, usando inteligência artificial.",
+            "Um computador possui a capacidade de discernimento/compreensão, pois eles simulam pessoas que são dotadas de tais habilidades essencialmente humanas, que escrevem listas de instruções para os computadores.",
+            "Os computadores são capazes de executar bilhões de instruções por segundo. Toda e qualquer capacidade de discernimento/compreensão é ausente em computadores. São as pessoas, dotadas de tais habilidades essencialmente humanas, que escrevem listas de instruções para os computadores, que, embora não façam ideia do objetivo da execução das instruções em questão, geram resultados que fazem sentido para as pessoas.",
+            "Computadores são capazes de discernir e compreender, por exemplo, usando inteligência artificial. Toda e qualquer capacidade de discernimento/compreensão não é ausente em computadores."
         ],
         answer: 3,
-        explanation: "Computadores são máquinas de processamento rápido, mas não possuem consciência ou compreensão semântica real como os humanos."
+        explanation: "Computadores são máquinas de processamento rápido (bilhões de instruções), mas não possuem consciência ou compreensão semântica real. O sentido lógico vem do ser humano que programou."
     },
+    
     {
         question: "12. Qual é a principal função de uma CPU?",
         options: [
